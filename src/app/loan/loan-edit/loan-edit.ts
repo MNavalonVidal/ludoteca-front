@@ -1,0 +1,157 @@
+import { Component, inject, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+
+import { Loan } from '../model/loan';
+import { LoanService } from '../loan';
+
+import { Customer } from '../../customer/model/customer';
+import { CustomerService } from '../../customer/customer';
+
+import { Game } from '../../game/model/game';
+import { GameService } from '../../game/game';
+
+import { MatDialogModule } from '@angular/material/dialog';
+
+
+@Component({
+  selector: 'app-loan-edit',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatDatepickerModule,
+    MatNativeDateModule
+  ],
+  templateUrl: './loan-edit.html',
+  styleUrl: './loan-edit.scss'
+})
+export class LoanEdit implements OnInit {
+
+  private readonly loanService = inject(LoanService);
+  private readonly customerService = inject(CustomerService);
+  private readonly gameService = inject(GameService);
+
+  private readonly dialogRef = inject(MatDialogRef<LoanEdit>);
+  private readonly data = inject(MAT_DIALOG_DATA);
+
+  customers: Customer[] = [];
+  games: Game[] = [];
+
+  loan: Loan = {
+    customer: {} as Customer,
+    game: {} as Game,
+    startDate: '',
+    endDate: ''
+  };
+
+  startDate: Date | null = null;
+  endDate: Date | null = null;
+
+  ngOnInit(): void {
+
+    if (this.data?.loan) {
+      this.loan = { ...this.data.loan };
+
+      this.startDate = this.loan.startDate
+        ? new Date(this.loan.startDate + 'T00:00:00')
+        : null;
+
+      this.endDate = this.loan.endDate
+        ? new Date(this.loan.endDate + 'T00:00:00')
+        : null;
+    }
+
+    this.customerService.getCustomers().subscribe(customers => {
+      this.customers = customers;
+    });
+
+    this.gameService.getGames().subscribe(games => {
+      this.games = games;
+    });
+  }
+
+  save(): void {
+
+    if (!this.loan.customer?.id ||
+      !this.loan.game?.id ||
+      !this.startDate ||
+      !this.endDate) {
+      alert('Todos los campos son obligatorios');
+      return;
+    }
+
+    const startDate = this.formatDate(this.startDate);
+    const endDate = this.formatDate(this.endDate);
+
+    if (endDate < startDate) {
+      alert('La fecha de fin no puede ser anterior a la de inicio');
+      return;
+    }
+
+    const duration =
+      Math.round(
+        (Date.UTC(
+          this.endDate.getFullYear(),
+          this.endDate.getMonth(),
+          this.endDate.getDate()
+        ) - Date.UTC(
+          this.startDate.getFullYear(),
+          this.startDate.getMonth(),
+          this.startDate.getDate()
+        )) / 86400000
+      ) + 1;
+
+    if (duration > 14) {
+      alert('El préstamo no puede superar los 14 días');
+      return;
+    }
+
+    const loanToSave: Loan = {
+      ...this.loan,
+      startDate,
+      endDate
+    };
+
+    this.loanService.saveLoan(loanToSave).subscribe({
+      next: () => {
+        this.dialogRef.close(true);
+      },
+      error: (err) => {
+        console.error('Error al guardar préstamo:', err);
+
+        const message =
+          typeof err.error === 'string'
+            ? err.error
+            : 'No se ha podido guardar el préstamo';
+
+        alert(message);
+      }
+    });
+  }
+
+  cancel(): void {
+    this.dialogRef.close(false);
+  }
+
+  private formatDate(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
+}
