@@ -21,6 +21,7 @@ export class CustomerEdit implements OnInit {
 
   protected readonly id = signal<number | null>(null);
   protected readonly name = signal<string | null>(null);
+  protected readonly errorMessage = signal<string | null>(null);
 
   ngOnInit(): void {
     this.loadFormData(this.data.customer ?? null);
@@ -32,6 +33,7 @@ export class CustomerEdit implements OnInit {
   }
 
   onSave() {
+    this.errorMessage.set(null);
     const id = this.id();
     const name = this.name()?.trim();
 
@@ -46,11 +48,11 @@ export class CustomerEdit implements OnInit {
         this.dialogRef.close(true);
       },
       error: (err: any) => {
-        // Muestra el mensaje de validación que devuelve el backend
+        // Muestra el mensaje de validación en rojo dentro del formulario
         const message =
           typeof err.error === 'string' ? err.error : 'No se ha podido guardar el cliente';
 
-        alert(message);
+        this.errorMessage.set(message);
       },
     });
   }

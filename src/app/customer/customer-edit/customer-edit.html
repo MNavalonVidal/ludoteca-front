@@ -18,11 +18,16 @@
         matInput
         placeholder="Nombre de cliente"
         [(ngModel)]="name"
+        (ngModelChange)="errorMessage.set(null)"
         name="name"
         required
       />
       <mat-error>El nombre no puede estar vacío</mat-error>
     </mat-form-field>
+
+    @if (errorMessage()) {
+      <p class="error-message">{{ errorMessage() }}</p>
+    }
   </form>
 
   <div class="buttons">
