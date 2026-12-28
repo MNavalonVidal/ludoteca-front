@@ -26,6 +26,12 @@
         flex: 1;
       }
     }
+
+    .error-message {
+      color: var(--mat-sys-error, #ba1a1a);
+      font-size: 13px;
+      margin-top: 4px;
+    }
   }
 
   .buttons {

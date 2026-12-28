@@ -55,6 +55,10 @@
         <mat-datepicker #endPicker></mat-datepicker>
       </mat-form-field>
     </div>
+
+    @if (errorMessage()) {
+      <div class="error-message">{{ errorMessage() }}</div>
+    }
   </form>
 
   <div class="buttons">

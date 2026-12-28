@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -58,6 +58,7 @@ export class LoanEdit implements OnInit {
 
   startDate: Date | null = null;
   endDate: Date | null = null;
+  protected readonly errorMessage = signal<string | null>(null);
 
   ngOnInit(): void {
     if (this.data?.loan) {
@@ -83,8 +84,10 @@ export class LoanEdit implements OnInit {
   }
 
   save(): void {
+    this.errorMessage.set(null);
+
     if (!this.loan.customer?.id || !this.loan.game?.id || !this.startDate || !this.endDate) {
-      alert('Todos los campos son obligatorios');
+      this.errorMessage.set('Todos los campos son obligatorios');
       return;
     }
 
@@ -92,7 +95,7 @@ export class LoanEdit implements OnInit {
     const endDate = this.formatDate(this.endDate);
 
     if (endDate < startDate) {
-      alert('La fecha de fin no puede ser anterior a la de inicio');
+      this.errorMessage.set('La fecha de fin no puede ser anterior a la de inicio');
       return;
     }
 
@@ -108,7 +111,7 @@ export class LoanEdit implements OnInit {
       ) + 1;
 
     if (duration > this.MAX_DURATION_DAYS) {
-      alert(`El préstamo no puede superar los ${this.MAX_DURATION_DAYS} días`);
+      this.errorMessage.set(`El préstamo no puede superar los ${this.MAX_DURATION_DAYS} días`);
       return;
     }
 
@@ -127,8 +130,7 @@ export class LoanEdit implements OnInit {
 
         const message =
           typeof err.error === 'string' ? err.error : 'No se ha podido guardar el préstamo';
-
-        alert(message);
+        this.errorMessage.set(message);
       },
     });
   }
