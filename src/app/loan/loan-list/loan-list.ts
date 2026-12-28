@@ -39,13 +39,12 @@ import { DialogConfirmation } from '../../core/dialog-confirmation/dialog-confir
     MatSelectModule,
     MatDatepickerModule,
     MatInputModule,
-    MatNativeDateModule
+    MatNativeDateModule,
   ],
   templateUrl: './loan-list.html',
-  styleUrl: './loan-list.scss'
+  styleUrl: './loan-list.scss',
 })
 export class LoanList implements OnInit {
-
   protected readonly loanService = inject(LoanService);
   protected readonly gameService = inject(GameService);
   protected readonly customerService = inject(CustomerService);
@@ -60,14 +59,7 @@ export class LoanList implements OnInit {
 
   dataSource = new MatTableDataSource<Loan>();
 
-  displayedColumns: string[] = [
-    'id',
-    'game',
-    'customer',
-    'startDate',
-    'endDate',
-    'action'
-  ];
+  displayedColumns: string[] = ['id', 'game', 'customer', 'startDate', 'endDate', 'action'];
 
   pageNumber = 0;
   pageSize = 5;
@@ -76,17 +68,16 @@ export class LoanList implements OnInit {
   ngOnInit(): void {
     this.loadPage();
 
-    this.gameService.getGames().subscribe(games => {
+    this.gameService.getGames().subscribe((games) => {
       this.games = games;
     });
 
-    this.customerService.getCustomers().subscribe(customers => {
+    this.customerService.getCustomers().subscribe((customers) => {
       this.customers = customers;
     });
   }
 
   loadPage(event?: PageEvent): void {
-
     if (event) {
       this.pageNumber = event.pageIndex;
       this.pageSize = event.pageSize;
@@ -98,9 +89,9 @@ export class LoanList implements OnInit {
       sort: [
         {
           property: 'id',
-          direction: 'ASC'
-        }
-      ]
+          direction: 'ASC',
+        },
+      ],
     };
 
     // Convertir la fecha al formato que espera Spring Boot
@@ -114,20 +105,22 @@ export class LoanList implements OnInit {
       date = `${year}-${month}-${day}`;
     }
 
-    this.loanService.getLoans({
-      gameId: this.selectedGameId,
-      customerId: this.selectedCustomerId,
-      date: date,
-      pageable: pageable
-    }).subscribe({
-      next: (data) => {
-        this.dataSource.data = data.content;
-        this.totalElements = data.totalElements;
-      },
-      error: (err) => {
-        console.error('Error al cargar préstamos:', err);
-      }
-    });
+    this.loanService
+      .getLoans({
+        gameId: this.selectedGameId,
+        customerId: this.selectedCustomerId,
+        date: date,
+        pageable: pageable,
+      })
+      .subscribe({
+        next: (data) => {
+          this.dataSource.data = data.content;
+          this.totalElements = data.totalElements;
+        },
+        error: (err) => {
+          console.error('Error al cargar préstamos:', err);
+        },
+      });
   }
 
   applyFilters(): void {
@@ -146,10 +139,10 @@ export class LoanList implements OnInit {
   createLoan(): void {
     const dialogRef = this.dialog.open(LoanEdit, {
       width: '500px',
-      data: {}
+      data: {},
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result) {
         this.loadPage();
       }
@@ -159,10 +152,10 @@ export class LoanList implements OnInit {
   editLoan(loan: Loan): void {
     const dialogRef = this.dialog.open(LoanEdit, {
       width: '500px',
-      data: { loan }
+      data: { loan },
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result) {
         this.loadPage();
       }
@@ -177,7 +170,7 @@ export class LoanList implements OnInit {
       },
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result) {
         this.loanService.deleteLoan(loan.id!).subscribe({
           next: () => {
@@ -185,7 +178,7 @@ export class LoanList implements OnInit {
           },
           error: (err) => {
             console.error('Error al eliminar el préstamo:', err);
-          }
+          },
         });
       }
     });

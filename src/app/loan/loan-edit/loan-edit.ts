@@ -21,7 +21,6 @@ import { GameService } from '../../game/game';
 
 import { MatDialogModule } from '@angular/material/dialog';
 
-
 @Component({
   selector: 'app-loan-edit',
   standalone: true,
@@ -34,12 +33,14 @@ import { MatDialogModule } from '@angular/material/dialog';
     MatSelectModule,
     MatButtonModule,
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
   ],
   templateUrl: './loan-edit.html',
-  styleUrl: './loan-edit.scss'
+  styleUrl: './loan-edit.scss',
 })
 export class LoanEdit implements OnInit {
+  private readonly MAX_DURATION_DAYS = 14;
+  private readonly MS_PER_DAY = 86400000;
 
   private readonly loanService = inject(LoanService);
   private readonly customerService = inject(CustomerService);
@@ -55,46 +56,37 @@ export class LoanEdit implements OnInit {
     customer: {} as Customer,
     game: {} as Game,
     startDate: '',
-    endDate: ''
+    endDate: '',
   };
 
   startDate: Date | null = null;
   endDate: Date | null = null;
 
   ngOnInit(): void {
-
     if (this.data?.loan) {
       // Clona el préstamo y también customer y game para no modificar la tabla si el usuario pulsa Cancelar
       this.loan = {
         ...this.data.loan,
         customer: { ...this.data.loan.customer },
-        game: { ...this.data.loan.game }
+        game: { ...this.data.loan.game },
       };
 
-      this.startDate = this.loan.startDate
-        ? new Date(this.loan.startDate + 'T00:00:00')
-        : null;
+      this.startDate = this.loan.startDate ? new Date(this.loan.startDate + 'T00:00:00') : null;
 
-      this.endDate = this.loan.endDate
-        ? new Date(this.loan.endDate + 'T00:00:00')
-        : null;
+      this.endDate = this.loan.endDate ? new Date(this.loan.endDate + 'T00:00:00') : null;
     }
 
-    this.customerService.getCustomers().subscribe(customers => {
+    this.customerService.getCustomers().subscribe((customers) => {
       this.customers = customers;
     });
 
-    this.gameService.getGames().subscribe(games => {
+    this.gameService.getGames().subscribe((games) => {
       this.games = games;
     });
   }
 
   save(): void {
-
-    if (!this.loan.customer?.id ||
-      !this.loan.game?.id ||
-      !this.startDate ||
-      !this.endDate) {
+    if (!this.loan.customer?.id || !this.loan.game?.id || !this.startDate || !this.endDate) {
       alert('Todos los campos son obligatorios');
       return;
     }
@@ -109,26 +101,24 @@ export class LoanEdit implements OnInit {
 
     const duration =
       Math.round(
-        (Date.UTC(
-          this.endDate.getFullYear(),
-          this.endDate.getMonth(),
-          this.endDate.getDate()
-        ) - Date.UTC(
-          this.startDate.getFullYear(),
-          this.startDate.getMonth(),
-          this.startDate.getDate()
-        )) / 86400000
+        (Date.UTC(this.endDate.getFullYear(), this.endDate.getMonth(), this.endDate.getDate()) -
+          Date.UTC(
+            this.startDate.getFullYear(),
+            this.startDate.getMonth(),
+            this.startDate.getDate(),
+          )) /
+          this.MS_PER_DAY,
       ) + 1;
 
-    if (duration > 14) {
-      alert('El préstamo no puede superar los 14 días');
+    if (duration > this.MAX_DURATION_DAYS) {
+      alert(`El préstamo no puede superar los ${this.MAX_DURATION_DAYS} días`);
       return;
     }
 
     const loanToSave: Loan = {
       ...this.loan,
       startDate,
-      endDate
+      endDate,
     };
 
     this.loanService.saveLoan(loanToSave).subscribe({
@@ -139,12 +129,10 @@ export class LoanEdit implements OnInit {
         console.error('Error al guardar préstamo:', err);
 
         const message =
-          typeof err.error === 'string'
-            ? err.error
-            : 'No se ha podido guardar el préstamo';
+          typeof err.error === 'string' ? err.error : 'No se ha podido guardar el préstamo';
 
         alert(message);
-      }
+      },
     });
   }
 

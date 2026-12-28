@@ -10,7 +10,6 @@ import { PaginatedData } from '../core/model/page/PaginatedData';
   providedIn: 'root',
 })
 export class LoanService {
-
   protected readonly http = inject(HttpClient);
 
   private baseUrl = 'http://localhost:8080/loan';
@@ -20,9 +19,7 @@ export class LoanService {
   }
 
   saveLoan(loan: Loan): Observable<void> {
-    const url = loan.id
-      ? `${this.baseUrl}/${loan.id}`
-      : this.baseUrl;
+    const url = loan.id ? `${this.baseUrl}/${loan.id}` : this.baseUrl;
 
     return this.http.put<void>(url, loan);
   }

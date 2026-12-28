@@ -7,7 +7,7 @@ describe('CategoryListPage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CategoryListPage]
+      imports: [CategoryListPage],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CategoryListPage);

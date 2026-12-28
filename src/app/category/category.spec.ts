@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { CategoryService  } from './category';
+import { CategoryService } from './category';
 
 describe('Category', () => {
-  let service: CategoryService ;
+  let service: CategoryService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(CategoryService );
+    service = TestBed.inject(CategoryService);
   });
 
   it('should be created', () => {

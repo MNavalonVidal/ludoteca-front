@@ -62,7 +62,7 @@ export class CategoryListPage implements OnInit {
     });
   }
 
-  deleteCategory(category: Category) {    
+  deleteCategory(category: Category) {
     const dialogRef = this.dialog.open(DialogConfirmation, {
       data: { title: "Eliminar categoría", description: "Atención si borra la categoría se perderán sus datos.<br> ¿Desea eliminar la categoría?" }
     });
@@ -71,7 +71,7 @@ export class CategoryListPage implements OnInit {
       if (result) {
         this.categoryService.deleteCategory(category.id).subscribe(result => {
           this.loadData();
-        }); 
+        });
       }
     });
   }

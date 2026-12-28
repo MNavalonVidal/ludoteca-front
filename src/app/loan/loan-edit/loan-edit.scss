@@ -1,38 +1,38 @@
 .container {
-    min-width: 350px;
-    max-width: 500px;
-    padding: 20px;
+  min-width: 350px;
+  max-width: 500px;
+  padding: 20px;
 
-    form {
-        display: flex;
-        flex-direction: column;
-        margin-bottom: 20px;
+  form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
 
-        .id-field {
-            width: 180px;
-        }
-
-        .dates-label {
-            font-size: 13px;
-            color: rgba(0, 0, 0, 0.6);
-            margin-bottom: 6px;
-        }
-
-        .dates-row {
-            display: flex;
-            gap: 16px;
-
-            mat-form-field {
-                flex: 1;
-            }
-        }
+    .id-field {
+      width: 180px;
     }
 
-    .buttons {
-        text-align: right;
-
-        button {
-            margin-left: 10px;
-        }
+    .dates-label {
+      font-size: 13px;
+      color: rgba(0, 0, 0, 0.6);
+      margin-bottom: 6px;
     }
+
+    .dates-row {
+      display: flex;
+      gap: 16px;
+
+      mat-form-field {
+        flex: 1;
+      }
+    }
+  }
+
+  .buttons {
+    text-align: right;
+
+    button {
+      margin-left: 10px;
+    }
+  }
 }
