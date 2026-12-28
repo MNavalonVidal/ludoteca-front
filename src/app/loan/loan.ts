@@ -3,15 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { Loan } from './model/loan';
-import { Pageable } from '../core/model/page/Pageable';
+import { LoanSearch } from './model/loan-search';
 import { PaginatedData } from '../core/model/page/PaginatedData';
-
-export interface LoanSearch {
-  gameId?: number | null;
-  customerId?: number | null;
-  date?: string | null;
-  pageable: Pageable;
-}
 
 @Injectable({
   providedIn: 'root',

@@ -76,7 +76,7 @@ export class LoanList implements OnInit {
   ngOnInit(): void {
     this.loadPage();
 
-    this.gameService.getGames(null, null).subscribe(games => {
+    this.gameService.getGames().subscribe(games => {
       this.games = games;
     });
 
@@ -131,6 +131,14 @@ export class LoanList implements OnInit {
   }
 
   applyFilters(): void {
+    this.pageNumber = 0;
+    this.loadPage();
+  }
+
+  cleanFilters(): void {
+    this.selectedGameId = null;
+    this.selectedCustomerId = null;
+    this.selectedDate = null;
     this.pageNumber = 0;
     this.loadPage();
   }

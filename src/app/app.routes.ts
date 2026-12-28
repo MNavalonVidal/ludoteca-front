@@ -6,6 +6,6 @@ export const routes: Routes = [
     { path: 'authors', loadComponent: () => import('./author/author-list/author-list.page').then(m => m.AuthorListPage)},
     { path: 'customers', loadComponent: () => import('./customer/customer-list/customer-list.page').then(m => m.CustomerListPage)},
     { path: 'games', loadComponent: () => import('./game/game-list/game-list.page').then(m => m.GameList)},
-    { path: 'loan', loadComponent: () => import('./loan/loan-list/loan-list').then(m => m.LoanList)}
+    { path: 'loans', loadComponent: () => import('./loan/loan-list/loan-list').then(m => m.LoanList)}
 ];
 

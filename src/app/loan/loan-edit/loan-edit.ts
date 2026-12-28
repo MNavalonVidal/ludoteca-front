@@ -64,7 +64,12 @@ export class LoanEdit implements OnInit {
   ngOnInit(): void {
 
     if (this.data?.loan) {
-      this.loan = { ...this.data.loan };
+      // Clona el préstamo y también customer y game para no modificar la tabla si el usuario pulsa Cancelar
+      this.loan = {
+        ...this.data.loan,
+        customer: { ...this.data.loan.customer },
+        game: { ...this.data.loan.game }
+      };
 
       this.startDate = this.loan.startDate
         ? new Date(this.loan.startDate + 'T00:00:00')

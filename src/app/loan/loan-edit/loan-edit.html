@@ -1,77 +1,58 @@
-<h2 mat-dialog-title>
-  {{ loan.id ? 'Editar préstamo' : 'Nuevo préstamo' }}
-</h2>
+<div class="container">
+    @if (loan.id) {
+    <h1>Modificar préstamo</h1>
+    } @else {
+    <h1>Crear préstamo</h1>
+    }
 
-<mat-dialog-content>
+    <form>
+        <!-- Identificador -->
+        <mat-form-field class="id-field">
+            <mat-label>Identificador</mat-label>
+            <input matInput [value]="loan.id || ''" disabled>
+        </mat-form-field>
 
-  <!-- Identificador -->
-  <mat-form-field appearance="outline">
-    <mat-label>ID</mat-label>
-    <input matInput [value]="loan.id || ''" readonly>
-  </mat-form-field>
+        <!-- Cliente -->
+        <mat-form-field>
+            <mat-label>Nombre cliente</mat-label>
+            <mat-select [(ngModel)]="loan.customer.id" name="customer" required>
+                <mat-option *ngFor="let customer of customers" [value]="customer.id">
+                    {{ customer.name }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
 
-  <!-- Cliente -->
-  <mat-form-field appearance="outline">
-    <mat-label>Cliente</mat-label>
+        <!-- Juego -->
+        <mat-form-field>
+            <mat-label>Nombre juego</mat-label>
+            <mat-select [(ngModel)]="loan.game.id" name="game" required>
+                <mat-option *ngFor="let game of games" [value]="game.id">
+                    {{ game.title }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
 
-    <mat-select [(ngModel)]="loan.customer.id" required>
-      <mat-option *ngFor="let customer of customers" [value]="customer.id">
-        {{ customer.name }}
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
+        <!-- Fechas de préstamo -->
+        <label class="dates-label">Fechas de préstamo</label>
+        <div class="dates-row">
+            <mat-form-field>
+                <mat-label>Fecha inicio</mat-label>
+                <input matInput [matDatepicker]="startPicker" [(ngModel)]="startDate" name="startDate" required>
+                <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+                <mat-datepicker #startPicker></mat-datepicker>
+            </mat-form-field>
 
-  <!-- Juego -->
-  <mat-form-field appearance="outline">
-    <mat-label>Juego</mat-label>
+            <mat-form-field>
+                <mat-label>Fecha fin</mat-label>
+                <input matInput [matDatepicker]="endPicker" [(ngModel)]="endDate" name="endDate" required>
+                <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+                <mat-datepicker #endPicker></mat-datepicker>
+            </mat-form-field>
+        </div>
+    </form>
 
-    <mat-select [(ngModel)]="loan.game.id" required>
-      <mat-option *ngFor="let game of games" [value]="game.id">
-        {{ game.title }}
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
-
-  <!-- Fecha de inicio -->
-  <mat-form-field appearance="outline">
-    <mat-label>Fecha de inicio</mat-label>
-
-    <input matInput
-           [matDatepicker]="startPicker"
-           [(ngModel)]="startDate"
-           required>
-
-    <mat-datepicker-toggle matIconSuffix [for]="startPicker">
-    </mat-datepicker-toggle>
-
-    <mat-datepicker #startPicker></mat-datepicker>
-  </mat-form-field>
-
-  <!-- Fecha de fin -->
-  <mat-form-field appearance="outline">
-    <mat-label>Fecha de fin</mat-label>
-
-    <input matInput
-           [matDatepicker]="endPicker"
-           [(ngModel)]="endDate"
-           required>
-
-    <mat-datepicker-toggle matIconSuffix [for]="endPicker">
-    </mat-datepicker-toggle>
-
-    <mat-datepicker #endPicker></mat-datepicker>
-  </mat-form-field>
-
-</mat-dialog-content>
-
-<mat-dialog-actions align="end">
-
-  <button mat-button (click)="cancel()">
-    Cancelar
-  </button>
-
-  <button mat-raised-button color="primary" (click)="save()">
-    Guardar
-  </button>
-
-</mat-dialog-actions>
+    <div class="buttons">
+        <button mat-stroked-button (click)="cancel()">Cancelar</button>
+        <button mat-flat-button color="primary" (click)="save()">Guardar</button>
+    </div>
+</div>

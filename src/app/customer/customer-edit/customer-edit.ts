@@ -10,7 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 @Component({
     selector: 'app-customer-edit',
     standalone: true,
-    imports: [FormsModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule ],
+    imports: [FormsModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule],
     templateUrl: './customer-edit.html',
     styleUrl: './customer-edit.scss'
 })
@@ -33,15 +33,27 @@ export class CustomerEdit implements OnInit {
 
     onSave() {
         const id = this.id();
-        const name = this.name();
+        const name = this.name()?.trim();
 
-        if(!name) {
+        // Comprueba que el nombre no esté vacío ni tenga solo espacios
+        if (!name) {
             return;
         }
 
-        const customer = { id, name } as Customer;
-        this.customerService.saveCustomer(customer).subscribe(() => {
-            this.dialogRef.close(true);
+                const customer = { id, name } as Customer;
+                this.customerService.saveCustomer(customer).subscribe({
+                    next: () => {
+                        this.dialogRef.close(true);
+                    },
+                    error: (err: any) => {
+                        // Muestra el mensaje de validación que devuelve el backend
+                        const message =
+                            typeof err.error === 'string'
+                                ? err.error
+                                : 'No se ha podido guardar el cliente';
+
+                alert(message);
+            }
         });
     }
 

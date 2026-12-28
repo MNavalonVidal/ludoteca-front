@@ -69,9 +69,14 @@ export class CustomerListPage implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.customerService.deleteCustomer(customer.id).subscribe(result => {
-          this.loadData();
-        }); 
+        this.customerService.deleteCustomer(customer.id).subscribe({
+          next: () => {
+            this.loadData();
+          },
+          error: () => {
+            alert('No se puede eliminar el cliente porque tiene préstamos asociados');
+          }
+        });
       }
     });
   }
