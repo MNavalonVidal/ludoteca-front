@@ -1,59 +1,48 @@
-# Tutorial
+# Ludoteca Tan - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Aplicación web para la gestión de una ludoteca, desarrollada con Angular y Angular Material. Se conecta a la API REST del proyecto `ludoteca-back`.
 
-## Development server
+## Tecnologías
 
-To start a local development server, run:
+- Angular con componentes standalone y signals
+- TypeScript
+- Angular Material
+- SCSS
+- Prettier
 
-```bash
-ng serve
-```
+## Pantallas incluidas
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Catálogo de juegos en `/games`: listado en tarjetas con filtros por título y categoría, creación y edición de juegos.
+- Categorías en `/categories`: listado simple con alta, edición y borrado con confirmación.
+- Autores en `/authors`: listado paginado con alta, edición y borrado con confirmación.
+- Clientes en `/customers`: listado simple con alta, edición, borrado y validación de nombres duplicados.
+- Préstamos en `/loans`: listado paginado con filtros por juego, cliente y fecha activa, alta, edición, borrado y validaciones de fechas y límites de préstamo.
 
-## Code scaffolding
+## Estructura del proyecto
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+El código principal se encuentra en `src/app`:
 
-```bash
-ng generate component component-name
-```
+- `core`: cabecera de navegación, diálogo genérico de confirmación, modelos de paginación, helper de validación y adaptador de fechas en formato español.
+- `category`: servicio, modelo y componentes de listado y edición de categorías.
+- `author`: servicio, modelo y componentes de listado paginado y edición de autores.
+- `game`: servicio, modelo y componentes de listado filtrado, tarjeta de juego y edición.
+- `customer`: servicio, modelo y componentes de listado y edición de clientes.
+- `loan`: servicio, modelos y componentes de listado paginado con filtros y edición de préstamos.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Cómo ejecutar
 
-```bash
-ng generate --help
-```
+Requisitos: Node.js, npm y tener arrancado el backend en `http://localhost:8080`.
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Instalar dependencias:
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Arrancar el servidor de desarrollo:
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+La aplicación queda disponible en `http://localhost:4200`.
